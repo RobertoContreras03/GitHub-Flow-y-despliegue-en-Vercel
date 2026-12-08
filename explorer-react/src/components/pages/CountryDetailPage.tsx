@@ -98,3 +98,4 @@ export function CountryDetailPage(): JSX.Element {
     </div>
   );
 }
+export default CountryDetailPage;
