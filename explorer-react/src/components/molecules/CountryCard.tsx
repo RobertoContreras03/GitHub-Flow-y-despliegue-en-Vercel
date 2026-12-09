@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { JSX } from 'react';
 import type { Country } from '../../assets/types/country';
 import { Flag } from '../atoms/Flag';
@@ -9,7 +10,7 @@ interface CountryCardProps {
   isInitiallyVisible?: boolean;
 }
 
-export function CountryCard({
+export const CountryCard = memo(function CountryCard({
   country,
   onSelect,
   isInitiallyVisible = false,
@@ -24,7 +25,7 @@ export function CountryCard({
         alt={`Bandera de ${countryName}`}
         isInitiallyVisible={isInitiallyVisible}
       />
-      
+
       <div className="p-5">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">
           {countryName}
@@ -32,14 +33,15 @@ export function CountryCard({
         <p className="mt-3 text-slate-700 dark:text-slate-200">
           Población: {new Intl.NumberFormat('es-SV').format(country.population || 0)}
         </p>
-        
+
         <div className="mt-2">
           Región: <Badge region={country.region} />
         </div>
+
         <div className="mt-2 text-slate-700 dark:text-slate-200">
-            Capital: {country.capital ? country.capital[0] : 'N/A'}
-              </div>
-              
+          Capital: {country.capital?.[0] || 'N/A'}
+        </div>
+
         <button
           type="button"
           onClick={() => onSelect(country.code?.alpha_2 ?? country.cca3 ?? country.names.common)}
@@ -50,4 +52,4 @@ export function CountryCard({
       </div>
     </article>
   );
-}
+});
