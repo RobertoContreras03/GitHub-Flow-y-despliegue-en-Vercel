@@ -6,15 +6,24 @@ import { Badge } from '../atoms/badge';
 interface CountryCardProps {
   country: Country;
   onSelect: (code: string) => void;
+  isInitiallyVisible?: boolean;
 }
 
-export function CountryCard({ country, onSelect }: CountryCardProps): JSX.Element {
+export function CountryCard({
+  country,
+  onSelect,
+  isInitiallyVisible = false,
+}: CountryCardProps): JSX.Element {
   const imageUrl = country.flag.url;
   const countryName = country.names.common;
 
   return (
     <article className="overflow-hidden rounded-xl bg-white shadow-md transition-shadow hover:shadow-xl dark:bg-slate-800">
-      <Flag src={imageUrl} alt={`Bandera de ${countryName}`} />
+      <Flag
+        src={imageUrl}
+        alt={`Bandera de ${countryName}`}
+        isInitiallyVisible={isInitiallyVisible}
+      />
       
       <div className="p-5">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">
