@@ -1,17 +1,25 @@
 import type { JSX } from 'react';
 
-interface FlagProps {
+export interface FlagProps {
   src: string;
   alt: string;
+  isInitiallyVisible?: boolean;
 }
 
-export function Flag({ src, alt }: FlagProps): JSX.Element {
+export function Flag({
+  src,
+  alt,
+  isInitiallyVisible = false,
+}: FlagProps): JSX.Element {
   return (
-    <img
-      src={src}
-      alt={alt}
-      className="h-44 w-full object-contain p-4"
-      loading="lazy"
-    />
+    <div className="aspect-[8/5] w-full overflow-hidden rounded-t-lg bg-slate-200 dark:bg-slate-800">
+      <img
+        src={src}
+        alt={alt}
+        loading={isInitiallyVisible ? 'eager' : 'lazy'}
+        decoding="async"
+        className="block h-full w-full object-contain"
+      />
+    </div>
   );
 }
